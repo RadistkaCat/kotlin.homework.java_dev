@@ -2,39 +2,50 @@ import java.lang.Double.max
 import kotlin.math.round
 
 fun main() {
-    // Задача №1 Денежные переводы
-    val amount = 10000
-    val comissionRate = 0.0075
-    val minComission: Double = 35.0
+    // 1. Демонстрация типов данных
+    val purchaseAmount: Int = 15_000      // Целое число (Int)
+    val standardDiscount: Double = 100.0 // Дробное число (Double)
+    val isLoyalCustomer: Boolean = true  // Логическое значение (Boolean)
+    val currencySymbol: String = "руб."  // Строка (String)
 
-    println("Комиссия составит: " + max(minComission, round(amount*comissionRate)))
+    // 2. Использование val и var
+    // val — для значений, которые не меняются (неизменяемые)
+    // var — для результата, который мы будем пересчитывать
+    val commissionRate = 0.0075
+    val minCommission = 35.0
+    var finalPrice: Double 
 
-    // Задача №2 Люди человеки
-    val likes = 112
-    var who = ""
+    // 3. Операции, сравнения и преобразование типов
+    // При расчете комиссии используем toDouble() для корректного вычисления с дробью
+    val calculatedCommission = purchaseAmount.toDouble() * commissionRate
+    val actualCommission = if (calculatedCommission > minCommission) calculatedCommission else minCommission
 
-    who = if (likes % 10 == 1 && likes % 100 != 11) {
-        "человеку" }
-    else "людям"
+    println("--- Задача №1: Комиссия ---")
+    // 4. Строковые шаблоны (String Templates) вместо конкатенации (+)
+    println("При переводе $purchaseAmount $currencySymbol комиссия составит: $actualCommission $currencySymbol")
 
-    println("Публикация понравилась $likes $who")
+    println("\n--- Задача №2: Склонение ---")
+    val likes = 111
+    // Логическое сравнение для выбора окончания
+    val personType = if (likes % 10 == 1 && likes % 100 != 11) "человеку" else "людям"
+    println("Понравилось $likes $personType")
 
-    // Задача №3
-    val discount_1 = 100
-    val discount_rate = 0.05
-    val isLoyal = true
-
-    val sum = 15_000
-    var result: Double = 0.0
-
-    if (sum <= 1000){result = sum.toDouble()
+    println("\n--- Задача №3: Расчет скидок ---")
+    // Демонстрация цепочки условий (if-else if)
+    finalPrice = when {
+        purchaseAmount <= 1000 -> purchaseAmount.toDouble()
+        purchaseAmount <= 10_000 -> purchaseAmount - standardDiscount
+        else -> purchaseAmount * (1 - 0.05) // Скидка 5%
     }
-    if (1000 < sum && sum <= 10_000) {result = (sum - discount_1).toDouble()
+
+    // Дополнительная скидка для лояльных клиентов
+    if (isLoyalCustomer) {
+        val loyaltyBonus = 0.01
+        finalPrice *= (1 - loyaltyBonus)
     }
-    if (10_000 < sum) {result = sum * (1-discount_rate)}
-    if(isLoyal) {result = result*(1-0.01)}
 
-    println("Итоговая стоимость покупки $result")
-
-
+    // Форматированный вывод
+    println("Сумма покупки: $purchaseAmount $currencySymbol")
+    println("Статус лояльности: $isLoyalCustomer")
+    println("Итого к оплате: $finalPrice $currencySymbol")
 }
